@@ -1,0 +1,197 @@
+/* styles.css - Versión Femenina/Moderna */
+
+/* Colores Base */
+:root {
+    --color-principal: #D81B60; /* Magenta Oscuro (Principal) */
+    --color-secundario: #F48FB1; /* Rosa Suave (Acentos) */
+    --color-fondo: #FCE4EC; /* Rosa Muy Claro / Blanco Roto */
+    --color-texto: #333333;
+    --color-exito: #4CAF50;
+    --color-error: #D32F2F;
+}
+
+body { 
+    font-family: 'Arial', 'Helvetica', sans-serif; 
+    margin: 0; 
+    padding: 0; 
+    background-color: var(--color-fondo); 
+    color: var(--color-texto);
+}
+
+/* --- Encabezado --- */
+header { 
+    background-color: var(--color-principal); 
+    color: white; 
+    padding: 20px 0; 
+    text-align: center; 
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+header h1 {
+    margin: 0;
+    font-size: 2em;
+    font-weight: 700;
+}
+
+/* --- Navegación (Menú) --- */
+nav { 
+    display: flex; 
+    justify-content: center; 
+    background-color: var(--color-secundario); 
+    border-bottom: 3px solid var(--color-principal);
+}
+nav a { 
+    color: white; 
+    padding: 16px 20px; 
+    text-decoration: none; 
+    text-align: center; 
+    font-weight: 600;
+    transition: background-color 0.3s, color 0.3s;
+    border-right: 1px solid #d45e85; /* Borde más sutil */
+}
+nav a:hover { 
+    background-color: var(--color-principal); 
+    color: white;
+}
+.activo { 
+    background-color: var(--color-principal) !important; 
+    font-weight: bold; 
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Contenido General --- */
+.contenido { 
+    width: 90%; 
+    max-width: 1200px;
+    margin: 30px auto; 
+    padding: 30px; 
+    background-color: white; 
+    border-radius: 12px; 
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1); 
+}
+.contenido h2 {
+    color: var(--color-principal);
+    border-bottom: 2px solid var(--color-secundario);
+    padding-bottom: 10px;
+}
+
+/* --- Tablas --- */
+table { 
+    width: 100%; 
+    border-collapse: separate; /* Cambiado de collapse a separate */
+    border-spacing: 0 5px; /* Espacio entre filas */
+    margin-top: 20px; 
+}
+th, td { 
+    padding: 12px; 
+    text-align: left; 
+    border-bottom: 1px solid #f0f0f0;
+}
+th { 
+    background-color: var(--color-secundario); 
+    color: white; 
+    font-weight: bold;
+    text-transform: uppercase;
+    border: none;
+}
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+tr:hover {
+    background-color: #ffe0f0; /* Color hover más femenino */
+}
+
+/* --- Mensajes (Éxito/Error) --- */
+.exito { 
+    padding: 15px; 
+    background-color: #e8f5e9; /* Verde claro */
+    color: var(--color-exito); 
+    border: 1px solid #a5d6a7; 
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+.error { 
+    padding: 15px; 
+    background-color: #ffebee; /* Rojo claro */
+    color: var(--color-error); 
+    border: 1px solid #e57373; 
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* --- Formularios y Acciones --- */
+form label { 
+    display: block; 
+    width: 100%; 
+    margin-top: 15px; 
+    font-weight: 600; 
+    color: var(--color-principal);
+}
+form input[type="text"], 
+form input[type="number"], 
+form input[type="email"], 
+form input[type="date"],
+form select,
+form textarea { 
+    width: 100%; 
+    padding: 10px; 
+    margin-top: 5px; 
+    border: 1px solid #ccc; 
+    border-radius: 6px;
+    box-sizing: border-box; 
+    transition: border-color 0.3s;
+}
+form input[type="text"]:focus, 
+form input[type="number"]:focus, 
+form input[type="email"]:focus, 
+form input[type="date"]:focus,
+form select:focus,
+form textarea:focus { 
+    border-color: var(--color-principal); 
+    outline: none;
+}
+
+input[type="submit"] {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+input[type="submit"]:hover {
+    background-color: #C2185B; /* Tono más oscuro al pasar el ratón */
+}
+
+.cancelar-btn { 
+    margin-left: 15px; 
+    color: var(--color-texto); 
+    text-decoration: none; 
+    border: 1px solid #ccc; 
+    padding: 10px 25px; 
+    border-radius: 6px; 
+    display: inline-block;
+    transition: background-color 0.3s;
+}
+.cancelar-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* Estilos de botones de acción en la tabla */
+.acciones a {
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.9em;
+    margin-right: 5px;
+}
+.acciones a[style*="green"] { /* Editar/Añadir */
+    color: var(--color-exito);
+    border: 1px solid var(--color-exito);
+}
+.acciones a[style*="red"] { /* Eliminar */
+    color: var(--color-error);
+    border: 1px solid var(--color-error);
+}

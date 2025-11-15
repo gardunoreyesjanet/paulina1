@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Gestión Escolar</title>
+    <link rel="stylesheet" href="styles.css"> 
+</head>
+<body>
+
+    <header>
+        <h1>📚 Sistema de Gestión Escolar "Base de Datos Paulina🧔🏼‍♀📚"</h1>
+    </header>
+
+    <nav id="menu"></nav>
+
+    <div class="contenido">
+        <h2>Comencemos a Gestionar la Base de Datos🥥📊.</h2>
+        <p>Selecciona una opción del menú para comenzar a gestionar los datos de alumnos,docentes,materias,entre otros🧸🪄.</p>
+    </div>
+
+    <script>
+        // ---- Reemplazo del PHP por JavaScript ----
+
+        // Equivalente al array PHP
+        const enlaces = {
+            "alumnos.php": "Alumnos",
+            "docentes.php": "Docentes",
+            "materias.php": "Materias",
+            "calificaciones.php": "Calificaciones",
+            "docente_materia.php": "Docente-Materia",
+            "tabla.php": "Tabla de Prueba"
+        };
+
+        // Detecta archivo actual (como basename en PHP)
+        let paginaActual = window.location.pathname.split("/").pop();
+        if (paginaActual === "") paginaActual = "index.php";
+
+        const menu = document.getElementById("menu");
+
+        // Generar enlaces en el menú
+        for (let url in enlaces) {
+            const a = document.createElement("a");
+            a.href = url;
+            a.textContent = enlaces[url];
+
+            // Equivalente al PHP que marca activo
+            if (paginaActual === url || (paginaActual === "index.php" && url === "alumnos.php")) {
+                a.classList.add("activo");
+            }
+
+            menu.appendChild(a);
+        }
+    </script>
+
+</body>
+</html>
